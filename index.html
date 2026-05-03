@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor & Fogo — Restaurante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+<!-- MODAL PRODUTO -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-img-wrap">
+      <img src="" alt="" id="modalImg">
+      <div class="modal-badge" id="modalBadge"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-num" id="modalNum"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-footer">
+        <span class="modal-price" id="modalPrice"></span>
+        <a href="#contato" class="btn-fire modal-cta" id="modalCta">Reservar Mesa</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-text">SABOR<span>&</span>FOGO</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- URGENCY BANNER -->
+<div class="urgency-banner" id="urgencyBanner">
+  <span class="urgency-icon">🔥</span>
+  <span class="urgency-text">Últimas <strong id="mesasCount">3</strong> mesas disponíveis para hoje à noite —</span>
+  <a href="#contato" class="urgency-cta">Garantir minha mesa</a>
+  <button class="urgency-close" id="urgencyClose" aria-label="Fechar">✕</button>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-main">Sabor<em>&</em>Fogo</span>
+      <span class="logo-sub">Est. 2020 — São Paulo</span>
+    </div>
+    <nav>
+      <a href="#menu" class="nav-link"><span>01</span>Menu</a>
+      <a href="#sobre" class="nav-link"><span>02</span>Sobre</a>
+      <a href="#contato" class="nav-link"><span>03</span>Contato</a>
+      <a href="#contato" class="nav-cta">Reservar Mesa</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#menu" class="mob-link">Menu</a>
+  <a href="#sobre" class="mob-link">Sobre</a>
+  <a href="#contato" class="mob-link">Contato</a>
+  <a href="#contato" class="mob-cta">Reservar Mesa</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=1600&q=80" alt="Hero" class="hero-img" id="heroImg">
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">— Gastronomia Artesanal —</div>
+    <h1 class="hero-title">
+      <span class="line" data-text="EXPERIÊNCIA">EXPERIÊNCIA</span>
+      <span class="line italic" data-text="Gastronômica">Gastronômica</span>
+      <span class="line" data-text="ÚNICA">ÚNICA</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Sabores incríveis preparados<br>com paixão e fogo</p>
+      <a href="#contato" class="btn-hero">
+        <span>Reservar Mesa</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- PROVA SOCIAL FLUTUANTE -->
+  <div class="hero-proof">
+    <div class="proof-avatars">
+      <img src="https://i.pravatar.cc/36?img=11" alt="">
+      <img src="https://i.pravatar.cc/36?img=22" alt="">
+      <img src="https://i.pravatar.cc/36?img=33" alt="">
+    </div>
+    <div class="proof-info">
+      <span class="proof-stars">★★★★★</span>
+      <span class="proof-label">+5.000 clientes satisfeitos</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-number">001</div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Sabor & Fogo</span><span class="dot">◆</span>
+    <span>Gastronomia Artesanal</span><span class="dot">◆</span>
+    <span>São Paulo — SP</span><span class="dot">◆</span>
+    <span>Aberto Ter–Dom</span><span class="dot">◆</span>
+    <span>Reserve sua Mesa</span><span class="dot">◆</span>
+    <span>Sabor & Fogo</span><span class="dot">◆</span>
+    <span>Gastronomia Artesanal</span><span class="dot">◆</span>
+    <span>São Paulo — SP</span><span class="dot">◆</span>
+    <span>Aberto Ter–Dom</span><span class="dot">◆</span>
+    <span>Reserve sua Mesa</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-header">
+    <div class="section-tag">/ 01 — Cardápio</div>
+    <h2 class="section-title">Nosso<br><em>Menu</em></h2>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-item" data-index="01"
+      data-nome="Hambúrguer Artesanal"
+      data-desc="Blend especial da casa com 180g de carne bovina selecionada, queijo cheddar curado derretido, bacon crocante artesanal, alface americana, tomate italiano e nosso molho secreto — receita exclusiva da casa desde 2020. Servido em pão brioche levemente tostado na manteiga. Acompanha batata frita crocante."
+      data-preco="R$ 29,90"
+      data-img="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&q=80">
+      <div class="menu-item-img">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&q=80" alt="Hambúrguer">
+        <div class="img-overlay"><span>Ver Detalhes</span></div>
+      </div>
+      <div class="menu-item-info">
+        <div class="item-number">01</div>
+        <div class="item-text">
+          <h3>Hambúrguer Artesanal</h3>
+          <p>Blend especial da casa, queijo cheddar curado, bacon crocante e molho secreto</p>
+        </div>
+        <div class="item-price">R$ 29,90</div>
+      </div>
+    </div>
+
+    <div class="menu-item" data-index="02"
+      data-nome="Salada Premium"
+      data-desc="Mix de folhas nobres selecionadas diariamente, frutas da estação (manga, morango ou pêssego conforme disponibilidade), nozes tostadas na hora, lascas de parmesão curado e vinagrete artesanal de mel e mostarda Dijon. Leve, nutritiva e surpreendente."
+      data-preco="R$ 24,90"
+      data-img="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80">
+      <div class="menu-item-img">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80" alt="Salada">
+        <div class="img-overlay"><span>Ver Detalhes</span></div>
+      </div>
+      <div class="menu-item-info">
+        <div class="item-number">02</div>
+        <div class="item-text">
+          <h3>Salada Premium</h3>
+          <p>Folhas selecionadas, frutas da estação, nozes tostadas e vinagrete de mel</p>
+        </div>
+        <div class="item-price">R$ 24,90</div>
+      </div>
+    </div>
+
+    <div class="menu-item featured" data-index="03"
+      data-nome="Pizza Especial"
+      data-desc="Nossa pizza mais pedida. Massa fermentada por 48 horas com fermentação natural, molho San Marzano importado, mussarela de búfala fresca, manjericão colhido na hora e um fio de azeite extra virgem. Assada em forno a lenha a 400°C por 90 segundos. Uma experiência italiana no coração de SP."
+      data-preco="R$ 49,90"
+      data-img="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=800&q=80"
+      data-destaque="★ Destaque da Casa">
+      <div class="menu-item-img">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=800&q=80" alt="Pizza">
+        <div class="featured-badge">★ Destaque</div>
+        <div class="img-overlay"><span>Ver Detalhes</span></div>
+      </div>
+      <div class="menu-item-info">
+        <div class="item-number">03</div>
+        <div class="item-text">
+          <h3>Pizza Especial</h3>
+          <p>Massa fermentada 48h, molho San Marzano, mussarela de búfala e manjericão fresco</p>
+        </div>
+        <div class="item-price">R$ 49,90</div>
+      </div>
+    </div>
+
+    <div class="menu-item" data-index="04"
+      data-nome="Hot Dog Especial"
+      data-desc="Pão brioche artesanal assado diariamente, salsicha premium defumada de 120g, geleia de pimenta artesanal, maionese temperada da casa, cebola caramelizada e mostarda amarela. Um clássico reinventado com ingredientes de primeira."
+      data-preco="R$ 18,90"
+      data-img="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80">
+      <div class="menu-item-img">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80" alt="Hot Dog">
+        <div class="img-overlay"><span>Ver Detalhes</span></div>
+      </div>
+      <div class="menu-item-info">
+        <div class="item-number">04</div>
+        <div class="item-text">
+          <h3>Hot Dog Especial</h3>
+          <p>Pão brioche, salsicha premium e molho da casa</p>
+        </div>
+        <div class="item-price">R$ 18,90</div>
+      </div>
+    </div>
+
+    <div class="menu-item" data-index="05"
+      data-nome="Batata Frita"
+      data-desc="Batatas selecionadas cortadas na hora, fritas em óleo limpo a 180°C até atingir a textura perfeita — crocantes por fora, macias por dentro. Temperadas com sal grosso, alecrim fresco e um toque de alho. Servidas imediatamente após o preparo."
+      data-preco="R$ 19,90"
+      data-img="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=800&q=80">
+      <div class="menu-item-img">
+        <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=800&q=80" alt="Batata">
+        <div class="img-overlay"><span>Ver Detalhes</span></div>
+      </div>
+      <div class="menu-item-info">
+        <div class="item-number">05</div>
+        <div class="item-text">
+          <h3>Batata Frita</h3>
+          <p>Crocante por fora, macia por dentro, temperada na hora</p>
+        </div>
+        <div class="item-price">R$ 19,90</div>
+      </div>
+    </div>
+
+    <div class="menu-item" data-index="06"
+      data-nome="Petit Gâteau"
+      data-desc="O clássico francês da melhor forma. Bolo de chocolate 70% cacau com casca levemente crocante e interior quente e cremoso, servido imediatamente após o forno. Acompanha uma bola generosa de sorvete de baunilha artesanal e calda de chocolate amargo. Pura indulgência."
+      data-preco="R$ 22,90"
+      data-img="https://images.unsplash.com/photo-1550317138-10000687a72b?w=800&q=80">
+      <div class="menu-item-img">
+        <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=800&q=80" alt="Petit Gâteau">
+        <div class="img-overlay"><span>Ver Detalhes</span></div>
+      </div>
+      <div class="menu-item-info">
+        <div class="item-number">06</div>
+        <div class="item-text">
+          <h3>Petit Gâteau</h3>
+          <p>Bolo de chocolate quente com sorvete de baunilha artesanal</p>
+        </div>
+        <div class="item-price">R$ 22,90</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="menu-cta">
+    <a href="#contato" class="btn-outline">Reservar uma Mesa</a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="sobre-section">
+  <div class="sobre-bg-text">FOGO</div>
+  <div class="sobre-inner">
+    <div class="sobre-left">
+      <div class="sobre-img-wrap">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurante">
+        <div class="sobre-img-frame"></div>
+        <div class="sobre-img-tag">Est. 2020</div>
+      </div>
+    </div>
+    <div class="sobre-right">
+      <div class="section-tag">/ 02 — Nossa História</div>
+      <h2 class="section-title">Sobre<br><em>Nós</em></h2>
+      <p class="sobre-text">Nascemos da paixão por comida de verdade. Cada prato que sai da nossa cozinha carrega a alma de quem o preparou — com técnica, respeito pelo ingrediente e muito fogo.</p>
+      <p class="sobre-text">Somos um restaurante artesanal no coração de São Paulo, onde tradição e criatividade se encontram no prato.</p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num">+5k</span>
+          <span class="stat-label">Clientes Satisfeitos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Anos de Tradição</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Ingredientes Locais</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA ESPECIAL — CONVERSÃO -->
+<section class="oferta-section">
+  <div class="oferta-grain"></div>
+  <div class="oferta-inner">
+    <div class="oferta-left">
+      <div class="oferta-tag">/ Oferta Exclusiva</div>
+      <h2 class="oferta-title">Jantar para 2<br><em>por R$ 89,90</em></h2>
+      <p class="oferta-desc">Inclui entrada, dois pratos principais e sobremesa para dividir. Disponível de terça a quinta, a partir das 18h.</p>
+      <ul class="oferta-lista">
+        <li>✦ Entrada da casa</li>
+        <li>✦ 2 pratos à escolha</li>
+        <li>✦ 1 sobremesa para dividir</li>
+        <li>✦ Água ou suco inclusos</li>
+      </ul>
+      <a href="#contato" class="btn-fire">Quero esse jantar</a>
+    </div>
+    <div class="oferta-right">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Jantar especial">
+      <div class="oferta-badge">Economize<br><strong>até 30%</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="avaliacoes-section">
+  <div class="section-header centered">
+    <div class="section-tag">/ Depoimentos</div>
+    <h2 class="section-title">Clientes<br><em>Satisfeitos</em></h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"Melhor hambúrguer da cidade, sem comparação. Voltei três vezes no mesmo mês."</p>
+      <span class="review-name">— Carlos Silva</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"Entrega rápida e comida impecável. Parece que saiu da cozinha agora."</p>
+      <span class="review-name">— Mariana Souza</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"Ambiente incrível e atendimento top. Já indiquei para todos os meus amigos."</p>
+      <span class="review-name">— João Pedro</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato-section">
+  <div class="section-header centered">
+    <div class="section-tag">/ 03 — Fale Conosco</div>
+    <h2 class="section-title">Reserve<br><em>sua Mesa</em></h2>
+  </div>
+
+  <div class="contato-grid">
+    <div class="contato-info">
+      <div class="info-item">
+        <span class="info-label">WhatsApp</span>
+        <a href="https://wa.me/5517999999999" class="info-val">(17) 99999-9999</a>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Horário</span>
+        <span class="info-val">Ter–Dom: 12h às 23h</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Endereço</span>
+        <span class="info-val">São Paulo, SP</span>
+      </div>
+
+      <!-- GARANTIA DE CONFIANÇA -->
+      <div class="trust-box">
+        <div class="trust-item">
+          <span class="trust-icon">🔒</span>
+          <span>Reserva sem cartão</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✓</span>
+          <span>Confirmação em minutos</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">↩</span>
+          <span>Cancelamento gratuito</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contato-form-wrap">
+      <div class="contato-form">
+        <div class="form-group">
+          <label>Seu nome</label>
+          <input type="text" placeholder="Como podemos te chamar?" id="formNome">
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="tel" placeholder="(00) 00000-0000" id="formTel">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data desejada</label>
+            <input type="date" id="formData">
+          </div>
+          <div class="form-group">
+            <label>Nº de pessoas</label>
+            <input type="number" min="1" max="20" placeholder="2" id="formPessoas">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Alguma observação?</label>
+          <input type="text" placeholder="Ex: aniversário, alergia alimentar..." id="formObs">
+        </div>
+        <button class="btn-submit" id="btnSubmit"><a href="https://wa.me/5517997421115?text=Olá, quero fazer uma reserva!" target="_blank" rel="noopener"></a>Confirmar Reserva via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-logo">Sabor<em>&</em>Fogo</div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Sabor&Fogo — Todos os direitos reservados</span>
+    <span>Feito com fogo 🔥</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5517997421115?text=Olá, quero fazer uma reserva!" class="whatsapp-btn" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
